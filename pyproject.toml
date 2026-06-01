@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "backtest-reality-check"
+version = "0.1.0"
+description = "Stress-test your backtest before the market does."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "The Hermes Trader", email = "thehermestrader@proton.me" }
+]
+keywords = ["backtesting", "trading", "risk", "cli", "audit"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial",
+]
+dependencies = []
+
+[project.scripts]
+backtest-reality-check = "backtest_reality_check.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["backtest_reality_check*"]
