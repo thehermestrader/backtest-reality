@@ -7,6 +7,7 @@ from pathlib import Path
 from .checks import analyze
 from .csv_loader import load_trades_csv
 from .report import render_markdown
+from .web import run_web_app
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -15,6 +16,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "analyze":
         return _analyze_command(args)
+    if args.command == "web":
+        return _web_command(args)
 
     parser.print_help()
     return 1
@@ -36,6 +39,27 @@ def _build_parser() -> argparse.ArgumentParser:
         "-o",
         "--output",
         help="Markdown report path. Defaults to reports/<csv-name>.reality-check.md.",
+    )
+
+    web_parser = subparsers.add_parser(
+        "web",
+        help="Open the visual interface for analyzing CSV files.",
+    )
+    web_parser.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="Host to bind. Defaults to 127.0.0.1.",
+    )
+    web_parser.add_argument(
+        "--port",
+        default=8765,
+        type=int,
+        help="Port to bind. Defaults to 8765.",
+    )
+    web_parser.add_argument(
+        "--no-open",
+        action="store_true",
+        help="Do not open the interface in the default browser.",
     )
     return parser
 
@@ -68,6 +92,21 @@ def _analyze_command(args: argparse.Namespace) -> int:
 
 def _default_report_path(csv_path: Path) -> Path:
     return Path("reports") / f"{csv_path.stem}.reality-check.md"
+
+
+def _web_command(args: argparse.Namespace) -> int:
+    try:
+        run_web_app(
+            host=args.host,
+            port=args.port,
+            open_browser=not args.no_open,
+        )
+    except OSError as error:
+        print(f"Could not start web interface: {error}", file=sys.stderr)
+        return 4
+    except KeyboardInterrupt:
+        print("\nWeb interface stopped.")
+    return 0
 
 
 if __name__ == "__main__":

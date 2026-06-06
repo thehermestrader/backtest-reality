@@ -4,7 +4,7 @@ by The Hermes Trader
 
 Stress-test your backtest before the market does.
 
-`backtest-reality-check` is an open source CLI and Python library for one specific question:
+`backtest-reality-check` is an open source visual tool, CLI, and Python library for one specific question:
 
 > Is this backtest reasonable, or am I fooling myself?
 
@@ -29,7 +29,30 @@ From this repository:
 python -m pip install -e .
 ```
 
-## Usage
+## Visual Interface
+
+The easiest way to use the tool is the local web interface:
+
+```bash
+backtest-reality-check web
+```
+
+It opens a private page in your browser where you can:
+
+1. Select or drag a CSV file.
+2. See the Reality Score and prioritized warnings.
+3. Review assumptions, metrics, and outlier dependency.
+4. Download the full Markdown report.
+
+The CSV is processed locally and is not sent to an external service.
+
+Without installing the command:
+
+```bash
+python -m backtest_reality_check.cli web
+```
+
+## CLI Usage
 
 ```bash
 backtest-reality-check analyze examples/trades_basic.csv

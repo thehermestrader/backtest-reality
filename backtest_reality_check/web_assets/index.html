@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Backtest Reality Check</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <div>
+          <strong>Backtest Reality Check</strong>
+          <span>by The Hermes Trader</span>
+        </div>
+      </div>
+      <p>Stress-test your backtest before the market does.</p>
+    </header>
+
+    <main class="workspace">
+      <aside class="input-panel" aria-labelledby="upload-title">
+        <h1 id="upload-title">Analiza tu backtest</h1>
+        <p class="intro">
+          Sube el CSV de operaciones. El archivo se procesa en este ordenador y no se envia a ningun servicio externo.
+        </p>
+
+        <label class="drop-zone" id="drop-zone" for="file-input">
+          <input id="file-input" type="file" accept=".csv,text/csv">
+          <strong>Selecciona o arrastra un CSV</strong>
+          <span>Maximo 10 MB</span>
+        </label>
+
+        <div class="selected-file" id="selected-file" hidden>
+          <div>
+            <strong id="file-name"></strong>
+            <span id="file-size"></span>
+          </div>
+          <button class="text-button" id="remove-file" type="button">Quitar</button>
+        </div>
+
+        <button class="primary-button" id="analyze-button" type="button" disabled>
+          Analizar backtest
+        </button>
+        <button class="secondary-button" id="example-button" type="button">
+          Probar con el ejemplo
+        </button>
+
+        <div class="requirements">
+          <h2>Que necesita el CSV</h2>
+          <p>
+            Una columna de beneficio por operacion: <code>pnl</code>, <code>profit</code>,
+            <code>net_profit</code> o similar.
+          </p>
+          <p>
+            Fechas y costes son opcionales, pero sin ellos el analisis tendra menos confianza.
+          </p>
+        </div>
+      </aside>
+
+      <section class="result-panel" id="result-panel" aria-live="polite">
+        <div class="empty-state" id="empty-state">
+          <div class="audit-stamp" aria-hidden="true">?</div>
+          <h2>Tu informe aparecera aqui</h2>
+          <p>
+            Veras que parece razonable, que resulta sospechoso y que deberias comprobar antes de arriesgar dinero.
+          </p>
+        </div>
+
+        <div class="loading-state" id="loading-state" hidden>
+          <div class="progress-line"><span></span></div>
+          <strong>Revisando operaciones y supuestos...</strong>
+        </div>
+
+        <div class="error-state" id="error-state" hidden>
+          <h2>No se pudo analizar el archivo</h2>
+          <p id="error-message"></p>
+        </div>
+
+        <div class="report-view" id="report-view" hidden>
+          <div class="report-toolbar">
+            <div>
+              <h2 id="report-filename"></h2>
+              <p>Resultado orientativo de calidad metodologica</p>
+            </div>
+            <button class="secondary-button compact" id="download-button" type="button">
+              Descargar informe
+            </button>
+          </div>
+
+          <section class="score-summary">
+            <div class="score-block">
+              <span>Reality Score</span>
+              <strong id="score-value"></strong>
+              <p id="score-message"></p>
+            </div>
+            <dl class="summary-list">
+              <div>
+                <dt>Riesgo</dt>
+                <dd id="risk-value"></dd>
+              </div>
+              <div>
+                <dt>Confianza</dt>
+                <dd id="confidence-value"></dd>
+              </div>
+              <div>
+                <dt>Muestra</dt>
+                <dd id="sample-value"></dd>
+              </div>
+              <div>
+                <dt>Alertas criticas</dt>
+                <dd id="critical-value"></dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="report-section">
+            <h3>Lo mas importante</h3>
+            <div class="findings-list" id="warnings-list"></div>
+          </section>
+
+          <section class="report-section split-section">
+            <div>
+              <h3>Que parece razonable</h3>
+              <div class="plain-list" id="positives-list"></div>
+            </div>
+            <div>
+              <h3>Supuestos que faltan</h3>
+              <div class="plain-list" id="assumptions-list"></div>
+            </div>
+          </section>
+
+          <section class="report-section">
+            <h3>Que hacer ahora</h3>
+            <ol class="next-steps" id="next-steps"></ol>
+          </section>
+
+          <section class="report-section">
+            <h3>Metricas del backtest</h3>
+            <div class="table-wrap">
+              <table>
+                <tbody id="metrics-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="report-section">
+            <h3>Dependencia de las mejores operaciones</h3>
+            <p class="section-copy" id="outlier-copy"></p>
+            <div class="outlier-bars" id="outlier-bars"></div>
+          </section>
+
+          <p class="disclaimer">
+            Esta herramienta evalua señales de calidad del backtest. No ofrece señales de trading,
+            asesoramiento financiero ni garantias de rentabilidad.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>

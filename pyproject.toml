@@ -30,3 +30,6 @@ backtest-reality-check = "backtest_reality_check.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["backtest_reality_check*"]
+
+[tool.setuptools.package-data]
+backtest_reality_check = ["web_assets/*"]
